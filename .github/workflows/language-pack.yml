@@ -7,7 +7,7 @@ on:
   workflow_call:
     inputs:
       text_domain:
-        description: Text domain used in languages/{text-domain}-{locale}.po, .mo, and .json
+        description: Text domain used in languages/{text-domain}-{locale}.po and .mo. The .json catalog is included when that file exists.
         required: true
         type: string
     secrets:
@@ -64,8 +64,8 @@ jobs:
                 failed=1
                 continue
               fi
-              if [ ! -s "$po" ] || [ ! -s "$json" ]; then
-                echo "Locale ${locale} is missing its po or json. It is left out of the archive."
+              if [ ! -s "$po" ]; then
+                echo "Locale ${locale} is missing its po. It is left out of the archive."
                 failed=1
                 continue
               fi
@@ -74,7 +74,10 @@ jobs:
                 failed=1
                 continue
               fi
-              files+=("$po" "$mo" "$json")
+              files+=("$po" "$mo")
+              if [ -s "$json" ]; then
+                files+=("$json")
+              fi
             done
 
             if [ "${#files[@]}" -eq 0 ]; then
