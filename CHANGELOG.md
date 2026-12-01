@@ -5,6 +5,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## Unreleased
 
+- Added: `language-pack.yml` accepts `release_tag` so a manual retry can attach catalogs to an existing published release. The retry does not deploy to WordPress.org.
 - Fixed: `language-pack.yml` publishes a locale that has a PO catalog and an MO catalog when the JSON catalog is absent, #60.
 - Added: `code-quality.yml` measures a release or the default branch and posts the scores to the infra dashboard. Codex scores security, architecture, maintainability, and documentation from the skills and from the measured packet. It does not search the repository. The run prints the model cost and the dashboard stores it. The organization secret is `OPENAI_API_KEY`.
 
